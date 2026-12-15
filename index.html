@@ -129,10 +129,10 @@
     box-shadow:0 3px 9px rgba(212,155,0,.38);
   }
   .thumb{
-    width:62px; height:62px; border-radius:15px; display:grid; place-items:center;
-    font-size:29px; line-height:1; user-select:none;
+    width:62px; height:62px; border-radius:15px; overflow:hidden;
+    background:var(--chip); display:block;
   }
-  .thumb span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Emoji",sans-serif}
+  .thumb-img{width:100%; height:100%; object-fit:cover; display:block}
   .body{min-width:0}
   .name{
     margin:0; font-size:14px; font-weight:600; line-height:1.36; letter-spacing:-.02em;
@@ -356,8 +356,18 @@ const RISING = [
     price: "7,900", was: "", off: "50", link: "https://toss.shopping/_m/HEKOCnqk", dup: "BEST 14위" }
 ];
 
-/* 카드 배경색 (이미지 대신 쓰는 색 블록) */
-const TINTS = ["var(--tint-0)", "var(--tint-1)", "var(--tint-2)", "var(--tint-3)", "var(--tint-4)", "var(--tint-5)"];
+/* 상품 사진 썸네일 (thumbs/ 폴더) — 2부 중복 상품은 1부 사진을 그대로 쓴다 */
+const RISING_PHOTO = {
+  1: "r01", 2: "b13", 3: "b07", 4: "r04", 5: "b03", 6: "r06",
+  7: "r07", 8: "r08", 9: "r09", 10: "r10", 11: "r11", 12: "b14"
+};
+
+function photoFor(d, section) {
+  const key = section === "rising"
+    ? RISING_PHOTO[d.rank]
+    : "b" + (d.rank < 10 ? "0" + d.rank : d.rank);
+  return "thumbs/" + (key || "b01") + ".jpg";
+}
 
 /* 배지 문구 → 색상 클래스 */
 const BADGE_RULES = [
@@ -395,7 +405,7 @@ function statsHTML(d) {
   return '<div class="stats">' + rv + star + "</div>";
 }
 
-function cardHTML(d, i) {
+function cardHTML(d, i, section) {
   const link = (d.link || "").trim();
   const badges = (d.badges || []).map(function (b) {
     return '<span class="badge ' + badgeClass(b) + '">' + esc(b) + "</span>";
@@ -404,11 +414,11 @@ function cardHTML(d, i) {
   const dup = d.dup ? '<span class="badge b-dup">' + esc(d.dup) + "</span>" : "";
   const check = d.check ? '<span class="badge b-check">확인 필요</span>' : "";
   const rankCls = d.rank <= 3 ? "rank top" : "rank";
-  const tint = TINTS[i % TINTS.length];
 
   const inner =
     '<div class="' + rankCls + '">' + esc(d.rank) + "</div>" +
-    '<div class="thumb" style="background:' + tint + '"><span>' + esc(d.emoji || "🛍") + "</span></div>" +
+    '<div class="thumb"><img class="thumb-img" src="' + esc(photoFor(d, section)) + '" alt="' +
+      esc(d.name) + ' 상품 사진" loading="lazy" width="62" height="62"></div>' +
     '<div class="body">' +
       '<p class="name">' + esc(d.name) + "</p>" +
       '<div class="badges">' + badges + dup + check + wait + "</div>" +
@@ -424,8 +434,8 @@ function cardHTML(d, i) {
     'aria-label="' + esc(d.rank) + '위 ' + esc(d.name) + ' 링크 준비 중">' + inner + "</div>";
 }
 
-document.getElementById("best").innerHTML = BEST.map(cardHTML).join("");
-document.getElementById("rising").innerHTML = RISING.map(cardHTML).join("");
+document.getElementById("best").innerHTML = BEST.map(function (d, i) { return cardHTML(d, i, "best"); }).join("");
+document.getElementById("rising").innerHTML = RISING.map(function (d, i) { return cardHTML(d, i, "rising"); }).join("");
 </script>
 </body>
 </html>
