@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2272e8">
+<meta name="description" content="토스쇼핑 지금 많이 팔리는 BEST 1~15위와 인기 급상승 1~12위, 2026년 12월 16일 기준.">
+<title>토스쇼핑 인기 랭킹 · 12월 16일</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    --bg:#f2f4f6; --card:#ffffff; --text:#191f28; --sub:#6b7684; --sub2:#8b95a1;
+    --line:#e8ebee; --blue:#3182f6; --blue-deep:#2272e8; --blue-weak:#e8f3ff;
+    --red:#f04452; --pink:#fff0f2; --green:#00a05e; --green-weak:#e6f8ef;
+    --chip:#f2f4f6; --star:#ff8a00; --wait:#a3adb8;
+    --shadow:0 1px 2px rgba(23,31,40,.04), 0 6px 16px rgba(23,31,40,.055);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f0f13; --card:#1b1b22; --text:#f2f4f6; --sub:#9aa3ae; --sub2:#8d97a3;
+      --line:#2b2b34; --blue:#4c95ff; --blue-deep:#3d84f0; --blue-weak:#17304e;
+      --red:#ff7480; --pink:#3a2228; --green:#33d08d; --green-weak:#123329;
+      --chip:#262630; --star:#ffab2e; --wait:#7b8592;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.35);
+    }
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+    line-height:1.45; letter-spacing:-.012em; min-height:100vh;
+    display:flex; flex-direction:column;
+  }
+  .wrap{width:100%; max-width:520px; margin:0 auto}
+
+  /* ── 상단 헤더 ── */
+  .hero{
+    position:relative; overflow:hidden; color:#fff;
+    background:linear-gradient(158deg,#3f8dff 0%,#2b7bf0 52%,#1a5ccc 100%);
+    padding:26px 20px 30px; border-radius:0 0 26px 26px;
+  }
+  .hero::after{
+    content:""; position:absolute; width:240px; height:240px; border-radius:50%;
+    background:rgba(255,255,255,.10); right:-80px; top:-110px;
+  }
+  .hero::before{
+    content:""; position:absolute; width:150px; height:150px; border-radius:50%;
+    background:rgba(255,255,255,.07); left:-60px; bottom:-80px;
+  }
+  .kicker{margin:0 0 8px; font-size:12px; font-weight:700; letter-spacing:.02em; opacity:.92}
+  .hero h1{margin:0; font-size:26px; line-height:1.26; font-weight:800; letter-spacing:-.035em}
+  .hero h1 .lt{display:block}
+  .stamp{
+    display:inline-flex; align-items:center; gap:6px; margin:14px 0 0;
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.22);
+    padding:6px 11px; border-radius:999px; font-size:12px; font-weight:700;
+  }
+  .hero .lead{margin:13px 0 0; font-size:12.5px; line-height:1.5; color:rgba(255,255,255,.88)}
+
+  /* ── 섹션 헤더 ── */
+  .part{padding-top:22px}
+  .part-head{padding:0 18px 2px}
+  .part-tag{
+    display:inline-block; font-size:11px; font-weight:800; color:var(--blue);
+    background:var(--blue-weak); padding:3px 8px; border-radius:7px; margin-bottom:8px;
+  }
+  .part-head h2{margin:0; font-size:19px; font-weight:800; letter-spacing:-.03em}
+  .part-head p{margin:5px 0 0; font-size:12px; color:var(--sub2)}
+
+  /* ── 카드 목록 ── */
+  .list{display:flex; flex-direction:column; gap:10px; padding:14px 14px 0}
+  .card{
+    display:grid; grid-template-columns:34px 62px 1fr; gap:11px; align-items:start;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:13px 14px 13px 10px; box-shadow:var(--shadow);
+    text-decoration:none; color:inherit; position:relative;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  a.card:active{transform:scale(.988)}
+  a.card:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+  .rank{
+    width:34px; height:34px; margin-top:1px; border-radius:11px;
+    display:grid; place-items:center; font-size:15px; font-weight:800;
+    background:var(--blue-weak); color:var(--blue); font-variant-numeric:tabular-nums;
+  }
+  .rank.top{background:var(--blue); color:#fff; box-shadow:0 3px 8px rgba(49,130,246,.35)}
+  .thumb{
+    width:62px; height:62px; border-radius:15px; display:grid; place-items:center;
+    font-size:29px; line-height:1; user-select:none;
+  }
+  .thumb span{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Emoji",sans-serif}
+  .body{min-width:0}
+  .name{
+    margin:0; font-size:14px; font-weight:600; line-height:1.36; letter-spacing:-.02em;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+    word-break:keep-all;
+  }
+  .badges{display:flex; flex-wrap:wrap; gap:4px; margin-top:7px}
+  .badge{
+    font-size:10.5px; font-weight:700; line-height:1.5; padding:2px 6px;
+    border-radius:6px; white-space:nowrap;
+  }
+  .b-tom{background:var(--blue-weak); color:var(--blue)}
+  .b-today{background:var(--green-weak); color:var(--green)}
+  .b-low{background:var(--pink); color:var(--red)}
+  .b-etc{background:var(--chip); color:var(--sub)}
+  .b-wait{background:transparent; color:var(--wait); border:1px dashed var(--wait); font-weight:600}
+  .b-dup{background:transparent; color:var(--sub2); border:1px solid var(--line); font-weight:700}
+  .b-check{background:var(--pink); color:var(--red); font-weight:700}
+
+  /* 가격 */
+  .price{margin-top:8px; display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+  .price b{font-size:19px; font-weight:800; letter-spacing:-.03em; font-variant-numeric:tabular-nums; line-height:1.1}
+  .price .unit{font-size:12px; font-weight:700; margin-left:-4px; align-self:flex-end; padding-bottom:2px}
+  .price s{font-size:11.5px; color:var(--sub2); text-decoration-thickness:1px}
+  .price em{
+    font-style:normal; font-size:11px; font-weight:800; color:var(--red);
+    background:var(--pink); border-radius:6px; padding:2px 5px; letter-spacing:-.02em;
+  }
+  .price.none{font-size:11.5px; color:var(--wait); font-weight:700}
+
+  .stats{margin-top:6px; display:flex; flex-direction:column; gap:1px}
+  .rv{font-size:11px; color:var(--sub2); font-weight:600}
+  .rv b{font-size:15px; color:var(--text); font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin-left:2px}
+  .star{font-size:12px; font-weight:700; color:var(--sub)}
+  .star i{color:var(--star); font-style:normal; margin-right:2px}
+
+  /* 링크가 아직 없는 카드 */
+  .card.locked{opacity:.8; cursor:default; border-style:dashed}
+  .card.locked .rank{background:var(--chip); color:var(--sub2); box-shadow:none}
+  .card.locked .thumb{filter:saturate(.6)}
+
+  /* ── 전체 보기 ── */
+  .cta{padding:22px 14px 22px}
+  .note{
+    margin:0 0 12px; font-size:11.5px; line-height:1.55; color:var(--sub2);
+    text-align:center; word-break:keep-all;
+  }
+  .note strong{color:var(--text); font-weight:700}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    height:54px; border-radius:16px; background:var(--blue-deep); color:#fff;
+    font-size:16px; font-weight:800; letter-spacing:-.02em; text-decoration:none;
+    box-shadow:0 6px 18px rgba(34,114,232,.28);
+  }
+  .btn:active{transform:translateY(1px)}
+
+  /* ── 대가성 문구 (하단 고정) ── */
+  .disclosure{
+    position:sticky; bottom:0; z-index:9;
+    background:var(--card); border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    font-size:10.5px; line-height:1.5; color:var(--sub2); word-break:keep-all;
+  }
+  .disclosure span{display:block; max-width:520px; margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">토스쇼핑</p>
+    <h1><span class="lt">12월 16일 인기 랭킹</span><span class="lt">BEST · 인기 급상승</span></h1>
+    <p class="stamp">📅 2026-12-16 (수) 기준</p>
+    <p class="lead">많이 팔리는 상품 15개와, 지금 막 오르는 상품 12개를<br>한 페이지에 모았어요. 순위를 누르면 상품 페이지로 이동합니다.</p>
+  </header>
+
+  <section class="part">
+    <div class="part-head">
+      <span class="part-tag">1부</span>
+      <h2>지금 많이 팔리는 BEST</h2>
+      <p>1위~15위 · 토스쇼핑에서 가장 많이 팔린 순서</p>
+    </div>
+    <main class="list" id="best"></main>
+  </section>
+
+  <section class="part">
+    <div class="part-head">
+      <span class="part-tag">2부</span>
+      <h2>인기 급상승</h2>
+      <p>1위~12위 · 지금 막 순위가 오르는 상품</p>
+    </div>
+    <main class="list" id="rising"></main>
+  </section>
+
+  <section class="cta">
+    <p class="note"><strong>⏰ 선착순 특가는 오늘 23:59 마감, 수량 소진 시 조기 종료</strong><br>순위·평점·리뷰 수는 실시간으로 바뀌고, 가격·재고는 상품마다 달라요.</p>
+    <a class="btn" href="https://toss.shopping/_m/v0agBWl9" target="_blank" rel="noopener">토스쇼핑 전체 보기</a>
+  </section>
+</div>
+
+<footer class="disclosure">
+  <span>✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════
+   여기만 고치면 갱신됩니다. (상품 목록은 아래 두 배열뿐)
+     BEST   : 1부 「지금 많이 팔리는 BEST」 1~15위
+     RISING : 2부 「인기 급상승」 1~12위
+
+   각 항목 칸 설명
+   · rank    : 순위 숫자
+   · name    : 상품명 (토스 표기 그대로)
+   · rating  : 평점 "4.4"                 (모르면 "" → 표시 안 함)
+   · reviews : 리뷰 수 "10,246"            ("" → "리뷰 없음")
+   · badges  : 배지 문구 배열, 앞에서부터 카드에 그대로 붙습니다
+   · emoji   : 상품 이미지 대신 쓰는 이모지
+   · price   : 판매가 "8,900"  ← 넣으면 카드에 가장 크게 표시됨
+   · was     : 정가 "19,900"    ← 넣으면 취소선으로 작게 표시
+   · off     : 할인율 "55"      ← 넣으면 빨간 배지 "55%"로 표시
+   · check   : true 이면 카드에 「확인 필요」 표시 (용량·구성이 캡처와 다를 때)
+   · link    : 쉐어링크 주소. ""이면 카드가 잠기고 「링크 준비 중」으로 보임.
+               link에 쉐어링크 주소를 넣으면 그 카드가 바로 살아납니다.
+               (예: link: "https://toss.shopping/_m/BgqtLBHA")
+   · dup     : (2부 전용) 1부와 같은 상품일 때 "BEST 13위" 처럼 회색 태그 표시
+
+   가격을 비워 두면 카드에 「토스 앱에서 확인」으로 나옵니다.
+   ※ 토스 상품 페이지는 웹에서 가격을 숨기고 앱(QR)에서만 보여줍니다.
+      가격은 토스 앱에서 확인한 숫자만 넣으세요(추측 금지).
+   ══════════════════════════════════════════════════════════════════════ */
+const BEST = [
+  { rank: 1,  name: "허만두 잎새만두, 알찬고기 1.4kg 1봉 + 알찬김치 1.4kg 1봉, 1세트", rating: "4.4", reviews: "10,246",
+    badges: ["내일도착", "늦으면보상", "베스트판매자"], emoji: "🥟",
+    price: "13,500", was: "", off: "43", link: "https://toss.shopping/_m/BgqtLBHA" },
+  { rank: 2,  name: "스파클 생수, 무라벨, 500ml, 80개", rating: "4.8", reviews: "7,366",
+    badges: ["내일도착", "늦으면보상", "베스트판매자"], emoji: "💧",
+    price: "13,900", was: "", off: "42", link: "https://toss.shopping/_m/XOIG3dbD" },
+  { rank: 3,  name: "청우 초코파이 찰떡, 860g, 1박스", rating: "4.6", reviews: "5,556",
+    badges: ["내일도착", "늦으면보상", "베스트판매자"], emoji: "🍫",
+    price: "9,900", was: "", off: "50", link: "https://toss.shopping/_m/bm3xOlI1" },
+  { rank: 4,  name: "서귀포 조생 감귤, 최고15Brix, 10kg, 1개", rating: "4.2", reviews: "8,727",
+    badges: ["지금 30일 내 최저가예요"], emoji: "🍊",
+    price: "5,900", was: "", off: "85", link: "https://toss.shopping/_m/dAJwatqa" },
+  { rank: 5,  name: "스파클 생수 무라벨, 500ml, 40병", rating: "4.8", reviews: "18,090",
+    badges: ["내일도착", "늦으면보상", "베스트판매자"], emoji: "💧",
+    price: "2,315", was: "", off: "80", link: "https://toss.shopping/_m/RLxKfmYh" },
+  { rank: 6,  name: "농심 신라면, 120g, 20개", rating: "4.8", reviews: "15,118",
+    badges: ["베스트판매자"], emoji: "🍜",
+    price: "9,980", was: "", off: "50", link: "https://toss.shopping/_m/fmtC6Nco" },
+  { rank: 7,  name: "한예지 클린터치 위생장갑, 도톰형, 200매, 4팩", rating: "4.6", reviews: "726",
+    badges: ["지금 30일 내 최저가예요", "내일도착", "늦으면보상", "베스트판매자"], emoji: "🧤",
+    price: "8,890", was: "", off: "70", link: "https://toss.shopping/_m/1e9D18Xr" },
+  { rank: 8,  name: "육개장 사발면6개+김치 사발면6개, 12개, 1세트", rating: "4.7", reviews: "409",
+    badges: ["베스트판매자"], emoji: "🍲",
+    price: "6,990", was: "", off: "55", link: "https://toss.shopping/_m/LbbaEFXw" },
+  { rank: 9,  name: "제주 삼다수, 라벨 랜덤, 2L, 12병", rating: "4.7", reviews: "13,214",
+    badges: ["오늘출발", "베스트판매자"], emoji: "🚰",
+    price: "6,480", was: "", off: "55", link: "https://toss.shopping/_m/5lBJtfrz" },
+  { rank: 10, name: "믈레코비타 아이러브밀크 3.5% 우유, 1L, 12개", rating: "4.8", reviews: "2,482",
+    badges: ["오늘출발", "베스트판매자"], emoji: "🥛",
+    price: "7,696", was: "", off: "79", link: "https://toss.shopping/_m/vDaLGEq" },
+  { rank: 11, name: "펩시 제로 슈거 라임향, 355ml, 24개", rating: "4.9", reviews: "4,489",
+    badges: ["오늘출발", "베스트판매자"], emoji: "🥤",
+    price: "11,150", was: "", off: "51", link: "https://toss.shopping/_m/rppdA1t5" },
+  { rank: 12, name: "더 빅토리아, 플레인, 500ml, 20개 + 레몬, 500ml, 20개", rating: "4.9", reviews: "1,594",
+    badges: ["내일도착", "늦으면보상", "베스트판매자"], emoji: "🧃",
+    price: "15,900", was: "", off: "40", link: "https://toss.shopping/_m/dwxxQTpf" },
+  { rank: 13, name: "정화네농원 효돈농장 극조생 감귤, 중대과, 10kg, 1개", rating: "4.2", reviews: "1,809",
+    badges: [], emoji: "🍊",
+    price: "9,900", was: "", off: "76", link: "https://toss.shopping/_m/9nhztodj" },
+  { rank: 14, name: "광천김 3대째 달인 김자반, 60g, 5봉", rating: "4.8", reviews: "1,763",
+    badges: ["지금 30일 내 최저가예요", "내일도착", "늦으면보상", "베스트판매자"], emoji: "🍙",
+    price: "7,900", was: "", off: "50", link: "https://toss.shopping/_m/HEKOCnqk" },
+  { rank: 15, name: "블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스", rating: "4.3", reviews: "4,493",
+    badges: ["내일도착", "늦으면보상", "베스트판매자"], emoji: "🧻",
+    price: "4,295", was: "", off: "72", link: "https://toss.shopping/_m/7318suXr" }
+];
+
+const RISING = [
+  { rank: 1,  name: "팜보스 국내산 파프리카, 빨강 노랑 혼합, 색상랜덤, 2kg, 1박스", rating: "4.3", reviews: "149",
+    badges: ["지금 30일 내 최저가예요"], emoji: "🫑",
+    price: "7,500", was: "", off: "61", link: "https://toss.shopping/_m/RZbKDJWB", dup: "" },
+  { rank: 2,  name: "정화네농원 효돈농장 극조생 감귤, 중대과, 10kg, 1개", rating: "4.2", reviews: "1,809",
+    badges: [], emoji: "🍊",
+    price: "9,900", was: "", off: "76", link: "https://toss.shopping/_m/9nhztodj", dup: "BEST 13위" },
+  { rank: 3,  name: "한예지 클린터치 위생장갑, 도톰형, 200매, 4팩", rating: "4.6", reviews: "726",
+    badges: ["지금 30일 내 최저가예요"], emoji: "🧤",
+    price: "8,890", was: "", off: "70", link: "https://toss.shopping/_m/1e9D18Xr", dup: "BEST 7위" },
+  { rank: 4,  name: "제주 타이벡 조생 감귤, 10kg, 1박스", rating: "4.0", reviews: "248",
+    badges: [], emoji: "🍊",
+    price: "2,950", was: "", off: "85", link: "https://toss.shopping/_m/XjDytWt", dup: "", check: true },
+  { rank: 5,  name: "청우 초코파이 찰떡, 860g, 1박스", rating: "4.6", reviews: "5,556",
+    badges: ["내일도착"], emoji: "🍫",
+    price: "9,900", was: "", off: "50", link: "https://toss.shopping/_m/bm3xOlI1", dup: "BEST 3위" },
+  { rank: 6,  name: "메디힐 더마 세럼 랩핑 마스크, 마데카소사이드, 10매, 1개", rating: "5.0", reviews: "3",
+    badges: ["지금 30일 내 최저가예요", "베스트판매자"], emoji: "🧖",
+    price: "", was: "", off: "", link: "https://toss.shopping/_m/JX8PmTZ7", dup: "" },
+  { rank: 7,  name: "안면도 호박 고구마, 중, 5kg, 1개", rating: "", reviews: "",
+    badges: [], emoji: "🍠",
+    price: "", was: "", off: "", link: "https://toss.shopping/_m/H2lKvrJb", dup: "" },
+  { rank: 8,  name: "클리어 한장씩 쏙쏙 뽑히는 팝업 키친타올 3겹, 100매, 9팩", rating: "4.7", reviews: "3,988",
+    badges: ["내일도착"], emoji: "🧻",
+    price: "", was: "", off: "", link: "https://toss.shopping/_m/92DFjZJg", dup: "" },
+  { rank: 9,  name: "코코에르 뽀송 에어 바디 드라이어, JNSB-BD238H, 화이트, 1개", rating: "4.5", reviews: "1,057",
+    badges: ["지금 30일 내 최저가예요", "내일도착", "늦으면보상"], emoji: "💨",
+    price: "", was: "", off: "", link: "https://toss.shopping/_m/djAMjqt5", dup: "" },
+  { rank: 10, name: "자연백계 돼지목살 양념왕구이, 600g, 3팩", rating: "4.4", reviews: "2,399",
+    badges: ["지금 30일 내 최저가예요", "내일도착", "늦으면보상"], emoji: "🥓",
+    price: "", was: "", off: "", link: "https://toss.shopping/_m/RQANn5d9", dup: "" },
+  { rank: 11, name: "펩시 제로슈거 라임향, 210ml, 60개", rating: "4.9", reviews: "211",
+    badges: ["최저가보상", "지금 30일 내 최저가예요", "베스트판매자"], emoji: "🥤",
+    price: "7,800", was: "", off: "66", link: "https://toss.shopping/_m/1BLrcRce", dup: "" },
+  { rank: 12, name: "광천김 3대째 달인 김자반, 60g, 5봉", rating: "4.8", reviews: "1,763",
+    badges: ["지금 30일 내 최저가예요"], emoji: "🍙",
+    price: "7,900", was: "", off: "50", link: "https://toss.shopping/_m/HEKOCnqk", dup: "BEST 14위" }
+];
+
+/* 카드 배경색 (이미지 대신 쓰는 색 블록) */
+const TINTS = ["#E8F3FF", "#EAF7F0", "#FFF2E6", "#FDECF2", "#F1EEFF", "#E9F4FF"];
+
+/* 배지 문구 → 색상 클래스 */
+const BADGE_RULES = [
+  [/최저가/, "b-low"],
+  [/오늘출발/, "b-today"],
+  [/내일도착/, "b-tom"],
+  [/늦으면보상|베스트판매자|최저가보상/, "b-etc"]
+];
+
+function badgeClass(text) {
+  for (const [re, cls] of BADGE_RULES) if (re.test(text)) return cls;
+  return "b-etc";
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function priceHTML(d) {
+  if (!d.price) return '<div class="price none">가격은 토스 앱에서 확인</div>';
+  let s = '<div class="price">';
+  if (d.off) s += "<em>" + esc(d.off) + "%</em>";
+  s += '<b>' + esc(d.price) + '</b><span class="unit">원</span>';
+  if (d.was) s += "<s>" + esc(d.was) + "원</s>";
+  return s + "</div>";
+}
+
+function statsHTML(d) {
+  const rv = d.reviews ? '<span class="rv">리뷰<b>' + esc(d.reviews) + "</b></span>"
+                       : '<span class="rv">리뷰<b>없음</b></span>';
+  const star = d.rating ? '<span class="star"><i>★</i>' + esc(d.rating) + "</span>"
+                        : '<span class="star">평점 없음</span>';
+  return '<div class="stats">' + rv + star + "</div>";
+}
+
+function cardHTML(d, i) {
+  const link = (d.link || "").trim();
+  const badges = (d.badges || []).map(function (b) {
+    return '<span class="badge ' + badgeClass(b) + '">' + esc(b) + "</span>";
+  }).join("");
+  const wait = link ? "" : '<span class="badge b-wait">링크 준비 중</span>';
+  const dup = d.dup ? '<span class="badge b-dup">' + esc(d.dup) + "</span>" : "";
+  const check = d.check ? '<span class="badge b-check">확인 필요</span>' : "";
+  const rankCls = d.rank <= 3 ? "rank top" : "rank";
+  const tint = TINTS[i % TINTS.length];
+
+  const inner =
+    '<div class="' + rankCls + '">' + esc(d.rank) + "</div>" +
+    '<div class="thumb" style="background:' + tint + '"><span>' + esc(d.emoji || "🛍") + "</span></div>" +
+    '<div class="body">' +
+      '<p class="name">' + esc(d.name) + "</p>" +
+      '<div class="badges">' + badges + dup + check + wait + "</div>" +
+      priceHTML(d) +
+      statsHTML(d) +
+    "</div>";
+
+  if (link) {
+    return '<a class="card" href="' + esc(link) + '" target="_blank" rel="noopener" ' +
+      'aria-label="' + esc(d.rank) + '위 ' + esc(d.name) + ' 토스에서 보기">' + inner + "</a>";
+  }
+  return '<div class="card locked" role="link" aria-disabled="true" ' +
+    'aria-label="' + esc(d.rank) + '위 ' + esc(d.name) + ' 링크 준비 중">' + inner + "</div>";
+}
+
+document.getElementById("best").innerHTML = BEST.map(cardHTML).join("");
+document.getElementById("rising").innerHTML = RISING.map(cardHTML).join("");
+</script>
+</body>
+</html>
